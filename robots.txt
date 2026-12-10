@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://welcometothenextlevel.github.io/jj-details/sitemap.xml
