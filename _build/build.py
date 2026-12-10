@@ -25,7 +25,8 @@ def article(word):
 def img_tag(i, alt, sizes, eager=False, cls=''):
     w, h = dims(i)
     s = slug(i)
-    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    # eager='high' for the LCP image, True for other above-the-fold images, False = lazy
+    load = 'fetchpriority="high"' if eager == 'high' else ('loading="eager"' if eager else 'loading="lazy"')
     c = f' class="{cls}"' if cls else ''
     return (f'<img{c} src="./img/work/{s}-480.webp" srcset="./img/work/{s}-480.webp 480w, ./img/work/{s}-960.webp 960w" '
             f'sizes="{sizes}" width="{w}" height="{h}" {load} decoding="async" alt="{html.escape(alt)}">')
@@ -34,7 +35,8 @@ def lb_attrs(i, caption):
     return f'data-lb data-full="./img/work/{slug(i)}-960.webp" data-cap="{html.escape(caption)}"'
 
 def half(i, label, alt, sizes, eager=False):
-    return (f'<button class="ba-half" type="button" {lb_attrs(i, label + ": " + alt)} aria-label="View full size: {html.escape(alt)}">'
+    cap = alt if alt.startswith(label) else label + ': ' + alt
+    return (f'<button class="ba-half" type="button" {lb_attrs(i, cap)} aria-label="View full size: {html.escape(alt)}">'
             f'{img_tag(i, alt, sizes, eager)}<span class="ba-label ba-{label.lower()}">{label}</span></button>')
 
 out = {}
@@ -42,7 +44,7 @@ out = {}
 b, a, bdesc, adesc = HERO_PAIR
 hs = '(min-width: 1024px) 300px, (min-width: 768px) 25vw, 50vw'
 out['HERO'] = ('<figure class="hero-ba">\n<div class="ba">'
-    + half(b, 'Before', f'Before: {bdesc} in {article(veh(b))} {veh(b)}', hs, eager=True)
+    + half(b, 'Before', f'Before: {bdesc} in {article(veh(b))} {veh(b)}', hs, eager='high')
     + half(a, 'After', f'After: {adesc} by JJ Details', hs, eager=True)
     + '</div>\n<figcaption>One cup holder, one morning. Before and after an interior detail in Modesto.</figcaption>\n</figure>')
 

@@ -53,9 +53,13 @@ if __name__ == '__main__':
     mask = Image.new('L', big.size, 0)
     ImageDraw.Draw(mask).ellipse([3 * S, 3 * S, 147 * S, 147 * S], fill=255)
     big.putalpha(mask)
-    for size, name in ((96, 'img/logo-96.png'), (192, 'img/logo-192.png'), (32, 'favicon-32.png'), (180, 'apple-touch-icon.png'), (512, 'img/logo-512.png')):
+    for size, name in ((192, 'img/logo-192.png'), (32, 'favicon-32.png'), (180, 'apple-touch-icon.png'), (512, 'img/logo-512.png')):
         out = big.resize((size, size), Image.LANCZOS)
         if name == 'apple-touch-icon.png':  # iOS fills transparency with black; put it on navy
             bg = Image.new('RGBA', out.size, (10, 22, 44, 255)); bg.alpha_composite(out); out = bg.convert('RGB')
+        if name != 'favicon-32.png':  # palette PNG keeps alpha at a fraction of the size
+            out = out.convert('RGBA').quantize(colors=256, method=Image.FASTOCTREE, dither=Image.FLOYDSTEINBERG)
         out.save(os.path.join(ROOT, name), optimize=True)
+    for size, name in ((88, 'img/logo-88.webp'), (144, 'img/logo-144.webp')):  # header / footer
+        big.resize((size, size), Image.LANCZOS).save(os.path.join(ROOT, name), 'WEBP', quality=85, method=6)
     print('done')

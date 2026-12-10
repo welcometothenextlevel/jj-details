@@ -3,7 +3,7 @@
 Static one-page site for JJ Details (Instagram [@jj_dets](https://www.instagram.com/jj_dets)).
 Plain HTML, CSS and vanilla JS. No framework, no build step needed to serve it.
 
-- Live (GitHub Pages): https://welcometothenextlevel.github.io/jj-details/
+- Live: https://jjdets.com/ (GitHub Pages, custom domain set in `CNAME`)
 - Booking (Square): https://jjdetails-104066.square.site
 
 ## Structure
@@ -14,12 +14,13 @@ css/style.css       all styles, mobile first
 js/main.js          menu, gallery "show more", lightbox, SMS quote form
 img/work/           201 of the client's photos, each as -480.webp and -960.webp
 img/og-image.jpg    social share image (before/after cup holders)
-img/logo-*.png      the client's round badge, from the Instagram avatar
-favicon-32.png, apple-touch-icon.png, robots.txt, sitemap.xml
+img/logo-*.webp     header/footer badge; img/logo-*.png for icons and structured data (from the Instagram avatar)
+favicon-32.png, apple-touch-icon.png, robots.txt, sitemap.xml, 404.html, CNAME
 _build/             Python scripts that produced the images and gallery HTML (not needed to serve the site)
 ```
 
-All paths are relative (`./css/style.css`), so the site works under `/jj-details/` and on a custom domain.
+All paths in `index.html` are relative (`./css/style.css`). `404.html` is the exception: GitHub Pages serves it at any
+missing URL and any depth, so it is self-contained (inline CSS, embedded logo) and links home with `/`.
 
 ## Editing
 
@@ -41,7 +42,9 @@ python3 build.py                                     # rewrites the HERO / PAIRS
 
 Requires Pillow. `build.py` only touches the text between the `<!--X:START-->` / `<!--X:END-->` markers.
 
-## Moving to a custom domain
+## Domain and SEO
 
-Replace `https://welcometothenextlevel.github.io/jj-details/` in `index.html` (canonical, Open Graph, JSON-LD),
-`robots.txt` and `sitemap.xml`, and add a `CNAME` file.
+The site lives at https://jjdets.com/. That URL appears in the canonical tag, Open Graph/Twitter tags and both
+JSON-LD blocks (`AutoWash` business and `FAQPage`) in `index.html`, and in `robots.txt` and `sitemap.xml`.
+If the FAQ text changes, update the `FAQPage` JSON-LD to match. Business hours are in the footer and in
+`openingHoursSpecification`; keep them in step.
